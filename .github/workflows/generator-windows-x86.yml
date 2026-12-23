@@ -241,12 +241,12 @@ jobs:
             done
             # tela Sobre em português, com o nome da SofterX Tecnologia e a cor da marca
             for f in ./flutter/lib/desktop/pages/desktop_setting_page.dart ./flutter/lib/mobile/pages/settings_page.dart; do
-              [ -f "$f" ] && perl -pi -e 's{translate\(\x27About [^\x27]*\x27\)}{\x27Sobre a SofterX Tecnologia\x27}g; s{translate\(\x27Privacy Statement\x27\)}{\x27Termo de acesso remoto\x27}g; s{0xFF2c8cff}{0xFF0B1F4B}g; s{\\n\$license}{\\nBaseado no RustDesk, software livre sob licença AGPL-3.0}g' "$f"
+              [ -f "$f" ] && perl -pi -e 's{translate\(\x27About [^\x27]*\x27\)}{\x27Sobre a SofterX Tecnologia\x27}g; s{translate\(\x27Privacy Statement\x27\)}{\x27Termo de acesso remoto\x27}g; s{0xFF2c8cff}{0xFF0B1F4B}g' "$f"
             done
             # mesma tela na interface antiga (Windows 32 bits)
             f=./src/ui/index.tis
             [ -f "$f" ] && perl -pi -e "s{https://rustdesk\.com/privacy\.html}{${{ env.urlLink }}$TERMO}g; s{url=\x27https://rustdesk\.com\x27}{url=\x27${{ env.urlLink }}\x27}g" "$f"
-            [ -f "$f" ] && perl -pi -e 's{translate\("About"\) \+ " " \+ name}{"Sobre a SofterX Tecnologia"}g; s{translate\("Privacy Statement"\)}{"Termo de acesso remoto"}g; s{<div>Version: }{<div>Versão: }g; s{background: #2c8cff}{background: #0B1F4B}g; s{Purslane Tech Pte\. Ltd\.}{SofterX Tecnologia LTDA<br />Baseado no RustDesk, software livre sob licença AGPL-3.0}g' "$f"
+            [ -f "$f" ] && perl -pi -e 's{translate\("About"\) \+ " " \+ name}{"Sobre a SofterX Tecnologia"}g; s{translate\("Privacy Statement"\)}{"Termo de acesso remoto"}g; s{<div>Version: }{<div>Versão: }g; s{background: #2c8cff}{background: #0B1F4B}g; s{Purslane Tech Pte\. Ltd\.}{SofterX Tecnologia LTDA}g' "$f"
           fi
 
       - name: change download link to custom
