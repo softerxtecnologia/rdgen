@@ -433,6 +433,8 @@ jobs:
             for f in ./flutter/lib/desktop/pages/desktop_setting_page.dart ./flutter/lib/mobile/pages/settings_page.dart; do
               [ -f "$f" ] && perl -pi -e 's{translate\(\x27About [^\x27]*\x27\)}{\x27Sobre a SofterX Tecnologia\x27}g; s{translate\(\x27Privacy Statement\x27\)}{\x27Termo de acesso remoto\x27}g; s{0xFF2c8cff}{0xFF0B1F4B}g' "$f"
             done
+            # sem a aba Conta e sem login no aplicativo
+            [ -f ./src/common.rs ] && perl -pi -e 's{is_some_hard_opton\("disable-account"\)}{true}g' ./src/common.rs
             # mesma tela na interface antiga (Windows 32 bits)
             f=./src/ui/index.tis
             [ -f "$f" ] && perl -pi -e "s{https://rustdesk\.com/privacy\.html}{${{ env.urlLink }}$TERMO}g; s{url=\x27https://rustdesk\.com\x27}{url=\x27${{ env.urlLink }}\x27}g" "$f"
