@@ -273,7 +273,7 @@ jobs:
         shell: bash
         run: |
           # frase da marca no lugar de "Feito de coração neste mundo caótico!"
-          find ./src/lang -name "*.rs" -exec perl -pi -e 's{\("Slogan_tip", "[^"]*"\)}{("Slogan_tip", "É mais que software. É parceiro de verdade. É SofterX.")}' {} \;
+          find ./src/lang -name "*.rs" -exec perl -pi -e 's{\("Slogan_tip", "[^"]*"\)}{("Slogan_tip", "SofterX do seu lado, mesmo de longe")}' {} \;
           if [[ "${{ env.urlLink }}" == *softerx* ]]; then
             TERMO="/termos/termo-de-acesso-remoto"
             # link do termo de acesso remoto no padrão novo do site (softerx.com.br/termos/nome-do-termo)
