@@ -583,13 +583,22 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          # troca a frase "Feito de coração neste mundo caótico!" pelo slogan da SofterX
-          find ./src/lang -name "*.rs" -exec sed -i -E 's|\("Slogan_tip", "[^"]*"\)|("Slogan_tip", "Transformando tecnologia em resultados")|' {} \;
-          # aponta "Declaração de Privacidade" para o termo de acesso remoto do site
+          # frase da marca no lugar de "Feito de coração neste mundo caótico!"
+          find ./src/lang -name "*.rs" -exec perl -pi -e 's{\("Slogan_tip", "[^"]*"\)}{("Slogan_tip", "É mais que software. É parceiro de verdade. É SofterX.")}' {} \;
           if [[ "${{ env.urlLink }}" == *softerx* ]]; then
+            TERMO="/termos/termo-de-acesso-remoto"
+            # link do termo de acesso remoto no padrão novo do site (softerx.com.br/termos/nome-do-termo)
             for f in ./flutter/lib/desktop/pages/desktop_setting_page.dart ./flutter/lib/mobile/pages/settings_page.dart ./flutter/lib/desktop/pages/install_page.dart; do
-              [ -f "$f" ] && sed -i -e 's|/privacy.html|/termo-de-acesso-remoto|g' "$f"
+              [ -f "$f" ] && perl -pi -e "s{/privacy\.html}{$TERMO}g" "$f"
             done
+            # tela Sobre em português, com o nome da SofterX Tecnologia e a cor da marca
+            for f in ./flutter/lib/desktop/pages/desktop_setting_page.dart ./flutter/lib/mobile/pages/settings_page.dart; do
+              [ -f "$f" ] && perl -pi -e 's{translate\(\x27About [^\x27]*\x27\)}{\x27Sobre a SofterX Tecnologia\x27}g; s{translate\(\x27Privacy Statement\x27\)}{\x27Termo de acesso remoto\x27}g; s{0xFF2c8cff}{0xFF0B1F4B}g; s{\\n\$license}{\\nBaseado no RustDesk, software livre sob licença AGPL-3.0}g' "$f"
+            done
+            # mesma tela na interface antiga (Windows 32 bits)
+            f=./src/ui/index.tis
+            [ -f "$f" ] && perl -pi -e "s{https://rustdesk\.com/privacy\.html}{${{ env.urlLink }}$TERMO}g; s{url=\x27https://rustdesk\.com\x27}{url=\x27${{ env.urlLink }}\x27}g" "$f"
+            [ -f "$f" ] && perl -pi -e 's{translate\("About"\) \+ " " \+ name}{"Sobre a SofterX Tecnologia"}g; s{translate\("Privacy Statement"\)}{"Termo de acesso remoto"}g; s{<div>Version: }{<div>Versão: }g; s{background: #2c8cff}{background: #0B1F4B}g; s{Purslane Tech Pte\. Ltd\.}{SofterX Tecnologia LTDA<br />Baseado no RustDesk, software livre sob licença AGPL-3.0}g' "$f"
           fi
 
       - name: change download link to custom
